@@ -684,7 +684,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
   /* GitHub: the browser calls GitHub's public API directly, cached 6 hours. No server. */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const showRepos = list => {
-    const items = list.filter(r => !r.fork && r.name !== GH).slice(0, 12);
+    const items = list.filter(r => !r.fork && r.name !== GH && r.name.toLowerCase() !== GH.toLowerCase() + '.github.io').slice(0, 12);
     $('#repos').innerHTML = items.length
       ? items.map(r => `<li><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name.replace(/[-_]/g, ' '))}</a><p>${esc((r.description || 'No description yet.').slice(0, 150))}</p></li>`).join('')
       : `<li><p>GitHub didn't respond. See every repository at <a href="https://github.com/${GH}">github.com/${GH}</a>.</p></li>`;

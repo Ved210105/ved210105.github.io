@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ved Suthar, software engineer for AI, backend and XR</title>
+<meta name="description" content="Ved Suthar builds ML inference, backend services and real-time XR systems. Software Engineer at 360VRFX. Two Indian patents. XR Hackathon India winner.">
+<meta name="theme-color" content="#dde2e5">
+<meta property="og:title" content="Ved Suthar, software engineer for AI, backend and XR">
+<meta property="og:description" content="Run a point cloud through my patented pipeline, ask my portfolio a question, and feel client-side prediction.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/163636384?v=4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f1a24'/><circle cx='9' cy='11' r='2.4' fill='%2330d5c8'/><circle cx='16' cy='19' r='2.4' fill='%23a4fc3c'/><circle cx='23' cy='11' r='2.4' fill='%23fb8022'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ved Suthar","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"360VRFX"},"alumniOf":"Pandit Deendayal Energy University","address":{"@type":"PostalAddress","addressLocality":"Gandhinagar","addressCountry":"IN"},"email":"mailto:sutharved2101@gmail.com","sameAs":["https://github.com/Ved210105","https://linkedin.com/in/vedsuthar21"]}
+</script>
+<style>
+/* Palette from a LiDAR scan viewer: survey-grey ground, ink, and the depth ramp used only by the live demos. */
+:root{
+  --scan:#dde2e5; --panel:#eef1f2; --ink:#0f1a24; --mute:#55636f; --line:#b4bec5;
+  --hot:#fb8022; --hot-soft:#ffdcc0;
+  --f:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gut:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--scan);color:var(--ink);font:400 17px/1.55 var(--f);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--hot);color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wide{font-variation-settings:"wdth" 125}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:6px;padding:12px var(--gut);transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.bar.solid{background:color-mix(in srgb,var(--scan) 88%,transparent);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+.mark{font-weight:800;font-variation-settings:"wdth" 125;font-size:16px;text-decoration:none;margin-right:auto}
+.bar nav{display:flex;gap:2px}
+.bar nav a{font-size:15px;text-decoration:none;padding:6px 10px;border-radius:8px;color:var(--mute)}
+.bar nav a:hover{color:var(--ink);background:var(--panel)}
+.pill-btn{font-size:14px;font-weight:600;background:var(--ink);color:var(--panel);border:0;border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pill-btn:hover{background:#25374a}
+@media(max-width:860px){.bar nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;border-bottom:1px solid var(--line)}
+#cloud{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#cloud:active{cursor:grabbing}
+.hero-copy{position:absolute;left:var(--gut);bottom:var(--gut);max-width:37ch;pointer-events:none}
+.hero-copy h1{font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin-bottom:10px}
+.hero-copy p{font-size:clamp(16px,1.45vw,19px);line-height:1.45}
+.hero-copy .links{pointer-events:auto;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-weight:600;font-size:15px}
+.pipe{position:absolute;right:var(--gut);bottom:var(--gut);width:min(360px,40vw);background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:14px;padding:14px;backdrop-filter:blur(6px)}
+.pipe h2{font-size:14px;font-weight:700;margin-bottom:2px}
+.pipe .sub{font-size:13px;color:var(--mute);margin-bottom:10px}
+#pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;counter-reset:st}
+#pipeline button{border:1px solid var(--line);background:var(--scan);border-radius:8px;padding:7px 4px;font-size:13px;font-weight:600;cursor:pointer;position:relative}
+#pipeline button:hover{border-color:var(--ink)}
+#pipeline button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.pipe-read{margin-top:10px;font-size:13.5px;line-height:1.4}
+#pcount{display:block;font-weight:800;font-variation-settings:"wdth" 125;font-size:22px;font-variant-numeric:tabular-nums}
+#pnote{display:block;color:var(--mute);min-height:2.8em}
+.drag-hint{position:absolute;right:var(--gut);top:76px;font-size:13px;color:var(--mute);pointer-events:none;text-align:right}
+@media(max-width:760px){
+  .hero{height:auto;min-height:0;padding-bottom:var(--gut)}
+  #cloud{position:relative;height:58svh;display:block}
+  .hero-copy,.pipe{position:static;max-width:none;width:auto;margin:0 var(--gut)}
+  .pipe{margin-top:16px}.hero-copy{margin-top:8px}.drag-hint{display:none}
+}
+
+/* ---------- section scaffold ---------- */
+main{padding:0 var(--gut)}
+.sec{display:grid;grid-template-columns:minmax(170px,3fr) 9fr;gap:24px var(--gut);padding:clamp(56px,8vw,110px) 0;border-bottom:1px solid var(--line)}
+.sec > header{position:sticky;top:78px;align-self:start}
+.sec > header h2{font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(28px,3.6vw,46px);line-height:.95}
+.sec > header p{font-size:15px;color:var(--mute);margin-top:12px;max-width:24ch}
+@media(max-width:860px){.sec{grid-template-columns:1fr}.sec > header{position:static}}
+
+/* ---------- ask ---------- */
+#askForm{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px}
+#askForm:focus-within{border-color:var(--ink)}
+#askInput{flex:1;min-width:0;border:0;background:transparent;font-size:clamp(17px,1.8vw,22px);padding:10px 12px;outline:none}
+#askForm button{border:0;background:var(--ink);color:var(--panel);border-radius:10px;padding:0 18px;font-weight:600;cursor:pointer}
+#askChips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}
+#askChips button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
+#askChips button:hover{border-color:var(--ink);background:var(--panel)}
+.ask-out{display:grid;grid-template-columns:1fr minmax(200px,290px);gap:24px}
+#askAnswer{font-size:18px;line-height:1.55;max-width:62ch;min-height:3em}
+#askAnswer:empty::before{content:"Answers appear here, quoted from this page with links to where each line came from.";color:var(--mute);font-size:16px}
+#askAnswer sup a,#askAnswer .cite{font-size:12px;font-weight:700;text-decoration:none;color:#b8480a;padding:0 2px}
+#askAnswer .sources,#askAnswer ol,#askAnswer ul{margin-top:12px;font-size:14px;color:var(--mute);list-style:none}
+#askAnswer .sources a{color:var(--ink)}
+.ask-lead{font-weight:700;margin-right:4px}
+.ask-quote{margin-right:2px}
+#askAnswer.ask-miss .ask-lead{color:#b8480a}
+#askAnswer[aria-busy="true"]{opacity:.55}
+#askAnswer ol.sources{padding:0}
+#askTrace{list-style:none;font-size:13.5px;color:var(--mute);border-left:2px solid var(--line);padding-left:12px;align-self:start}
+#askTrace:empty::before{content:"The agent's steps show here.";}
+#askTrace li{padding:2px 0}
+#askTrace b{color:var(--ink);font-weight:700}
+.ask-note{font-size:13.5px;color:var(--mute);margin-top:18px;max-width:62ch}
+@media(max-width:700px){.ask-out{grid-template-columns:1fr}}
+.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,35%{background:var(--hot-soft);box-shadow:0 0 0 8px var(--hot-soft)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+
+/* ---------- track switch ---------- */
+.track{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:28px}
+.track button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px;cursor:pointer}
+.track button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.track-lead{font-size:15px;color:var(--mute);margin:-18px 0 26px;max-width:60ch}
+body[data-track="ai"] [data-t]:not([data-t~="ai"]),
+body[data-track="sw"] [data-t]:not([data-t~="sw"]),
+body[data-track="xr"] [data-t]:not([data-t~="xr"]){display:none}
+
+/* ---------- jobs ---------- */
+.job{display:grid;grid-template-columns:160px 1fr;gap:4px 24px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:2px solid var(--ink)}
+.job .when{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:6px}
+.job .when b{display:block;color:var(--ink);font-weight:600}
+.job h3{font-size:clamp(22px,2.5vw,32px);font-weight:700;line-height:1.12}
+.job h3 span{font-weight:400;color:var(--mute)}
+.job ul{margin-top:10px;padding-left:1.1em;max-width:68ch}
+.job li{margin-top:6px}
+.job li strong{font-weight:700}
+@media(max-width:600px){.job{grid-template-columns:1fr}}
+
+/* ---------- projects ---------- */
+.proj{border-top:1px solid var(--line)}
+.projects .proj:first-child{border-top:2px solid var(--ink)}
+.proj summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:20px 0;align-items:baseline}
+.proj summary::-webkit-details-marker{display:none}
+.proj h3{font-weight:700;font-size:clamp(21px,2.6vw,33px);line-height:1.12;transition:font-variation-settings .35s}
+.proj summary:hover h3,.proj[open] h3{font-variation-settings:"wdth" 125}
+.proj .why{grid-column:1;color:var(--mute);max-width:62ch}
+.proj .tagline{grid-row:1;grid-column:2;font-weight:600;font-size:14px;white-space:nowrap;padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.proj .tagline.win{background:var(--hot);border-color:var(--hot)}
+.proj .body{padding:0 0 26px;display:grid;grid-template-columns:1fr minmax(180px,250px);gap:24px}
+.proj .body ul{padding-left:1.1em;max-width:64ch}
+.proj .body li{margin-top:6px}
+.stack{font-size:15px;color:var(--mute)}
+.stack b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.stack a{display:inline-block;margin-top:8px;font-weight:600;color:var(--ink)}
+.openall{border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin-bottom:12px;font-size:15px}
+@media(max-width:700px){.proj summary{grid-template-columns:1fr}.proj .tagline{grid-row:auto;grid-column:1;justify-self:start}.proj .body{grid-template-columns:1fr}}
+
+/* ---------- lab ---------- */
+#netlab{display:block;width:100%;height:360px;border-radius:12px}
+.lab-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:14px;font-size:15px}
+.lab-ctl label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.lab-ctl input[type=range]{accent-color:var(--ink);width:180px}
+.lab-ctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--hot)}
+#netErr{font-weight:800;font-variation-settings:"wdth" 125;font-size:20px;font-variant-numeric:tabular-nums;margin-left:auto}
+.lab p.note{color:var(--mute);margin-top:12px;max-width:64ch;font-size:15.5px}
+@media(max-width:600px){#netlab{height:520px}#netErr{margin-left:0}}
+
+/* ---------- plain lists ---------- */
+.rows{list-style:none}
+.rows > li{display:grid;grid-template-columns:160px 1fr;gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.rows > li:first-child{border-top:2px solid var(--ink)}
+.rows .k{color:var(--mute);font-size:15px;padding-top:2px}
+.rows h3{font-size:19px;font-weight:700;line-height:1.25}
+.rows p,.rows ul{max-width:66ch;margin-top:4px}
+.rows ul{padding-left:1.1em}
+@media(max-width:600px){.rows > li{grid-template-columns:1fr}}
+
+/* ---------- skills ---------- */
+.lensbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.skill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:14.5px;font-weight:500}
+.skill:hover{border-color:var(--ink)}
+.skill[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#lensnote{color:var(--mute);font-size:15px;min-height:1.5em;margin-bottom:26px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 34px}
+.groups h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.groups p{color:var(--mute);font-size:15.5px}
+.lensable{transition:opacity .25s}
+body.lens .lensable{opacity:.25}
+body.lens .lensable.hit{opacity:1;background:linear-gradient(90deg,var(--hot-soft),transparent 80%)}
+body.lens .proj.hit{display:block!important}
+
+/* ---------- github ---------- */
+.repos{list-style:none;columns:2 280px;column-gap:32px}
+.repos li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line)}
+.repos a{font-weight:600}
+.repos p{color:var(--mute);font-size:15px}
+
+/* ---------- contact ---------- */
+.contact{padding:clamp(72px,12vw,150px) 0 40px}
+.contact > p{color:var(--mute);max-width:50ch;margin-bottom:20px}
+.mail{display:inline-block;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(24px,4.8vw,78px);line-height:1;background:none;border:0;cursor:pointer;text-align:left;transition:font-variation-settings .35s,color .2s}
+.mail:hover{font-variation-settings:"wdth" 70;color:#c44a0a}
+.mail[data-done]{color:#0a8f62}
+.contact .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font-weight:600}
+.contact .links a,.contact .links button{background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-size:17px}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ---------- print: tailored one/two-page résumé ---------- */
+.printhead{display:none}
+@media print{
+  @page{size:A4;margin:11mm 13mm}
+  body{background:#fff;font-size:9.8pt;line-height:1.36}
+  .bar,.hero,#ask,#lab,#github,.lensbar,#lensnote,.track,.track-lead,.openall,.contact,footer,.noprint{display:none!important}
+  .printhead{display:block;margin-bottom:6pt}
+  .printhead h1{font-size:20pt;font-weight:800;font-variation-settings:"wdth" 125}
+  .printhead p{font-size:9.5pt}
+  main{padding:0}
+  .sec{grid-template-columns:1fr;padding:7pt 0 0;border:0;gap:2pt}
+  .sec > header{position:static}.sec > header h2{font-size:11.5pt;border-bottom:1px solid #999;padding-bottom:1pt}.sec > header p{display:none}
+  .job{grid-template-columns:1fr;padding:3pt 0;border:0!important;gap:0}
+  .job .when{padding:0;font-size:9pt}.job .when b{display:inline;margin-right:6pt}
+  .job h3{font-size:10.5pt}.job ul{margin-top:1pt}.job li{margin:0}
+  .proj{border:0!important;break-inside:avoid}.proj summary{padding:3pt 0 0;grid-template-columns:1fr}
+  .proj h3{font-size:10.3pt;font-variation-settings:"wdth" 100!important}.proj .tagline{display:none}.proj .why{font-size:9.4pt}
+  .proj .body{display:block!important;padding:0 0 2pt}.proj .body ul{font-size:9.4pt}.proj .body li{margin:0}.stack{font-size:8.8pt}.stack b,.stack a{display:none}
+  .rows > li{grid-template-columns:1fr;padding:2pt 0;border:0!important;gap:0}.rows h3{font-size:10pt}.rows .k{display:none}
+  .groups{grid-template-columns:1fr 1fr;gap:2pt 14pt}.groups h3{font-size:9.4pt;margin:0}.groups p{font-size:9.2pt;color:#222}
+  .lensable{opacity:1!important;background:none!important}
+}
+</style>
+</head>
+<body data-track="all">
+
+<header class="bar" id="bar">
+  <a class="mark" href="#top">Ved Suthar</a>
+  <nav aria-label="Sections">
+    <a href="#ask">Ask</a>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#lab">Lab</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="pill-btn" data-act="resume">Résumé PDF</button>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas id="cloud"></canvas>
+  <p class="drag-hint">Drag to orbit · click to scatter</p>
+
+  <div class="hero-copy" id="about" data-kb="About Ved" data-kb-tags="highlight summary who">
+    <h1>Ved Suthar</h1>
+    <p>Software engineer across AI, backend and XR. At 360VRFX I ship ML inference for clash detection and dimensional verification that runs in under 100&nbsp;ms. I'm the co-inventor on two Indian patent filings in real-time XR, and I won XR Hackathon India. Based in Gandhinagar, India.</p>
+    <div class="links">
+      <a href="mailto:sutharved2101@gmail.com">sutharved2101@gmail.com</a>
+      <a href="https://linkedin.com/in/vedsuthar21" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Ved210105" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <div class="pipe">
+    <h2>Run the pipeline from my patent</h2>
+    <p class="sub">This is a live 3D scan. Step it through the clean, align and compress stages I co-invented for real-time point clouds.</p>
+    <div id="pipeline" role="group" aria-label="Point-cloud pipeline stage">
+      <button data-stage="raw" aria-pressed="true">Raw</button>
+      <button data-stage="clean" aria-pressed="false">Clean</button>
+      <button data-stage="align" aria-pressed="false">Align</button>
+      <button data-stage="compress" aria-pressed="false">Compress</button>
+    </div>
+    <div class="pipe-read"><output id="pcount">Loading scan</output><output id="pnote"></output></div>
+  </div>
+</section>
+
+<div class="printhead">
+  <h1>Ved Suthar</h1>
+  <p>Software Engineer · Gandhinagar, India · sutharved2101@gmail.com · linkedin.com/in/vedsuthar21 · github.com/Ved210105</p>
+</div>
+
+<main>
+
+<!-- ================= ASK ================= -->
+<section class="sec noprint" id="ask">
+  <header><h2>Ask my portfolio</h2><p>A small retrieval agent, like the ones I build, running in your browser.</p></header>
+  <div>
+    <form id="askForm" role="search">
+      <label for="askInput" style="position:absolute;left:-9999px">Ask a question about Ved</label>
+      <input id="askInput" autocomplete="off" placeholder="Does he know AWS?">
+      <button type="submit">Ask</button>
+    </form>
+    <div id="askChips">
+      <button type="button" data-q="Why hire Ved?">Why hire Ved?</button>
+      <button type="button" data-q="What has he shipped in production?">Shipped in production</button>
+      <button type="button" data-q="Does he know AWS and Docker?">AWS and Docker</button>
+      <button type="button" data-q="Tell me about the patents">Patents</button>
+      <button type="button" data-q="Has he led a team?">Leadership</button>
+      <button type="button" data-q="What Unity and XR experience does he have?">Unity and XR</button>
+      <button type="button" data-q="How do I contact him?">Contact</button>
+    </div>
+    <div class="ask-out">
+      <div id="askAnswer" aria-live="polite"></div>
+      <ol id="askTrace" aria-label="Agent steps"></ol>
+    </div>
+    <p class="ask-note">No AI service and no server: it searches the text on this page and quotes it, so every answer links back to its source. Press / to ask from anywhere.</p>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="sec" id="work">
+  <header><h2>Work</h2><p>Software Engineer at three companies since 2024.</p></header>
+  <div>
+    <div class="track noprint" role="group" aria-label="Show the version of my experience for">
+      <button data-track="all" aria-pressed="true">Everything</button>
+      <button data-track="ai" aria-pressed="false">AI & cloud</button>
+      <button data-track="sw" aria-pressed="false">Backend</button>
+      <button data-track="xr" aria-pressed="false">XR & Unity</button>
+    </div>
+    <p class="track-lead noprint" id="trackLead">Showing every detail. Pick a track to see only what matters for that role. The résumé PDF prints the track you pick.</p>
+
+    <article class="job lensable" id="job-360vrfx" data-kb="360VRFX · Software Engineer (Jan 2026 – Present)" data-kb-tags="current production ml inference aws highlight" data-skills="python ml cv aws docker cicd cpp java csharp openxr backend">
+      <div class="when"><b>Jan 2026 – now</b>Mumbai</div>
+      <div>
+        <h3>Software Engineer <span>at 360VRFX</span></h3>
+        <ul>
+          <li data-t="ai sw">Designed, built and maintain modular, scalable Python components for automated ML-inference workflows: clash detection and dimensional verification running at <strong>under 100 ms in production</strong>.</li>
+          <li data-t="sw">Engineered data-processing pipelines (Python, OpenCV, NumPy) that ingest, clean and transform high-volume geometry and sensor data for automated clash detection and dimensional verification.</li>
+          <li data-t="ai xr">Engineered computer-vision pipelines (Python, OpenCV) for real-time depth sensing, object detection and spatial scene understanding in production mixed reality.</li>
+          <li data-t="xr">Developed OpenXR-based runtime features and cross-platform services in C#, C++ and Java for enterprise mixed-reality deployments across multiple device targets.</li>
+          <li data-t="xr">Authored a custom OpenXR runtime layer that captures the full perception and tracking stack in real time for debugging and live demos.</li>
+          <li data-t="sw">Built cross-platform backend services in Java, C# and Python that expose REST endpoints and integrate third-party systems over HTTP/JSON.</li>
+          <li data-t="ai sw xr">Containerised and deployed services on AWS (EC2, S3, Lambda) with Docker and CI/CD (Jenkins, Git, GitHub Actions), <strong>cutting release cycle time 35%</strong>.</li>
+          <li data-t="sw">Profiled and debugged hot paths to keep throughput stable under load.</li>
+          <li data-t="ai sw">Documented design decisions and explained technical concepts to stakeholders across US and India teams.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job lensable" id="job-fusionvr" data-kb="Fusion VR · Software Engineer (May 2025 – Jan 2026)" data-kb-tags="distributed multiplayer unity quest latency" data-skills="python java csharp unity distributed sql cicd docker backend">
+      <div class="when"><b>May 2025 – Jan 2026</b>Chennai</div>
+      <div>
+        <h3>Software Engineer <span>at Fusion VR</span></h3>
+        <ul>
+          <li data-t="ai sw">Owned workstreams end to end in an Agile team, consistently delivering production features.</li>
+          <li data-t="ai sw xr">Architected a multi-user distributed system for <strong>20 concurrent users</strong> with real-time state sync (Java, C#, Python; Photon PUN2 in Unity), <strong>cutting latency 30%</strong> with predictive algorithms and delta updates.</li>
+          <li data-t="xr">Optimised Unity XR applications for Meta Quest 2/3 to a consistent <strong>120 FPS</strong> through render-pipeline optimisation and GPU instancing.</li>
+          <li data-t="sw">Designed PostgreSQL schemas and aggregation queries behind user-performance analytics and reporting modules.</li>
+          <li data-t="sw xr">Built enterprise AR/VR training software with OOP and design patterns that <strong>reduced client training costs 40%</strong>.</li>
+          <li data-t="ai sw xr">Automated build and deployment with Jenkins and Docker, <strong>raising team productivity 30%</strong>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job lensable" id="job-aura" data-kb="Aura Interact · Software Engineer (Apr 2024 – Jul 2024)" data-kb-tags="simulation uav dots ecs" data-skills="csharp java unity distributed">
+      <div class="when"><b>Apr 2024 – Jul 2024</b>Ahmedabad</div>
+      <div>
+        <h3>Software Engineer <span>at Aura Interact</span></h3>
+        <ul>
+          <li data-t="sw xr">Built a real-time UAV simulation engine on Unity DOTS/ECS (C#, Java) with multithreaded job scheduling, sustaining <strong>120 FPS</strong> on Quest 2 under continuous load.</li>
+          <li data-t="ai sw xr">Built hand-tracking and controller input processing with <strong>98% accuracy and under 20 ms latency</strong> using sensor fusion and signal filtering.</li>
+          <li data-t="xr">Automated procedural terrain generation, cutting manual content time 65%.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="sec" id="projects">
+  <header><h2>Projects</h2><p>Open any row for how it works. The track switch above filters these too.</p></header>
+  <div>
+    <button class="openall noprint" id="openAll">Open all projects</button>
+    <div class="projects">
+
+      <details class="proj lensable" id="p-agent" data-t="ai sw" data-kb="Agentic Analytics & Reporting Assistant" data-kb-tags="llm rag langgraph agent" data-skills="python llm aws docker terraform sql cicd backend">
+        <summary>
+          <h3>Agentic analytics and reporting assistant</h3>
+          <span class="tagline">LangGraph agent</span>
+          <span class="why">Ask a reporting question in plain English. The agent searches documents, queries the database read-only, does the maths and cites its sources.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>LangGraph ReAct agent orchestrating three modular tools: FAISS document retrieval, read-only NL-to-SQL over an analytics database, and a calculator.</li>
+            <li>Modular, testable Python components (retriever, tools, agent graph, typed config) with a provider-agnostic LLM layer and an evaluation harness that scores answer grounding.</li>
+            <li>Containerised as an AWS Lambda image and provisioned end to end with Terraform (ECR, Lambda, HTTPS endpoint). GitHub Actions runs lint, unit tests and image build on every push.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Python, LangGraph, RAG, FAISS, FastAPI, Docker, AWS Lambda, Terraform</p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-nlsql" data-t="ai sw" data-kb="NL-to-SQL natural-language query engine" data-kb-tags="sql llm database fastapi" data-skills="python llm sql backend">
+        <summary>
+          <h3>NL-to-SQL query engine</h3>
+          <span class="tagline">Read-only by design</span>
+          <span class="why">Type a question, get SQL and the answer. Model output is never trusted with writes.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>Introspects the database schema, builds a schema-aware prompt and generates SQL.</li>
+            <li>Executes through a read-only path that rejects anything but SELECT and WITH.</li>
+            <li>CLI and FastAPI service, with offline pytest coverage of the schema and safety guards.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Python, FastAPI, SQLite, LLM API<br><a href="https://github.com/Ved210105" target="_blank" rel="noopener">See my GitHub</a></p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-loader" data-t="xr" data-kb="Loader XR mixed-reality scene-loading engine" data-kb-tags="founder product owner unity openxr quest" data-skills="unity csharp openxr">
+        <summary>
+          <h3>Loader XR, a mixed-reality scene engine</h3>
+          <span class="tagline">Founder & product owner</span>
+          <span class="why">Stream 3D models, images, 360° skyboxes and video into live passthrough on Meta Quest, and save whole scenes to reload anywhere.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>Custom MR runtime that builds and textures parametric rooms (L, T, U, plus and circular) with real-world wall cut-outs and per-face materials.</li>
+            <li>Designed a portable .xrscene format that reloads whole scenes with pixel-perfect material and texture fidelity across devices.</li>
+            <li>A ThumbnailPrefab system and a ZIP-based runtime asset loader form the reusable core.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Unity, URP, OpenXR, Meta Quest</p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-webeditor" data-t="xr sw" data-kb="Loader XR Web Editor: browser-to-headset scene sync" data-kb-tags="websocket udp node lead" data-skills="unity backend distributed">
+        <summary>
+          <h3>Edit in a browser, see it in the headset</h3>
+          <span class="tagline">Led 3 developers</span>
+          <span class="why">The Loader XR web editor syncs lighting, textures and scene state to Quest headsets over Wi-Fi under strict latency targets.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>Five-layer architecture: web 3D editor, event serialiser, real-time server, hybrid network layer, device runtime client.</li>
+            <li>Specified the dual UDP/WebSocket transport and the phased delivery plan, and led three junior developers through it as product owner and QA.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>WebGL, WebSocket, UDP, Node.js, Unity</p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-spawnlamp" data-t="xr" data-kb="Spawn Lamp MR city-planning placement tool" data-kb-tags="passthrough anchors quest" data-skills="unity csharp openxr">
+        <summary>
+          <h3>Spawn Lamp, city planning in your room</h3>
+          <span class="why">Drop any 3D model onto real surfaces in passthrough and the layout stays put across sessions.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>Model-agnostic runtime GLB loading with surface-agnostic raycast placement and bounds-clamped spawning.</li>
+            <li>GPU instancing with object pooling holds the frame budget on standalone Quest hardware.</li>
+            <li>Spatial-anchor-relative save and load so placed layouts persist against the physical room.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Unity, Meta XR Interaction SDK, Quest passthrough</p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-plant" data-t="ai xr" data-kb="AI Plant Identification System (XR Hackathon India winner)" data-kb-tags="hackathon winner tflite ml" data-skills="python ml unity">
+        <summary>
+          <h3>Plant identification on a phone</h3>
+          <span class="tagline win">Won XR Hackathon India</span>
+          <span class="why">Point the camera at a plant: it's identified on the phone, then an AI module adds a diagnosis. Top 10 of more than 2,000 teams.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>End-to-end on-device ML pipeline: MobileNetV2 transfer learning on TensorFlow Lite at 95% classification accuracy.</li>
+            <li>AR overlay, a generative-AI diagnosis module, and a Firebase and REST geospatial data pipeline.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Python, TensorFlow Lite, Unity, ARCore, Firebase</p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-inventory" data-t="sw" data-kb="Hardware Inventory Management System (SIH 2024 finalist)" data-kb-tags="hackathon finalist backend api" data-skills="java backend sql">
+        <summary>
+          <h3>Hardware tracking for Madhya Pradesh Police</h3>
+          <span class="tagline">Smart India Hackathon finalist</span>
+          <span class="why">Live status of 50+ devices with role-based access and a full audit trail.</span>
+        </summary>
+        <div class="body">
+          <ul><li>Backend platform with a RESTful API, role-based access control, audit logging and WebSocket event streaming.</li></ul>
+          <p class="stack"><b>Built with</b>Java, Node.js, PostgreSQL, WebSocket<br><a href="https://github.com/Ved210105/Hardware-Inventory-Management-System" target="_blank" rel="noopener">Read the code</a></p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-tourism" data-t="xr" data-kb="VR Tourism India: cultural heritage immersion" data-kb-tags="vr heritage" data-skills="unity">
+        <summary>
+          <h3>VR Tourism India</h3>
+          <span class="why">Five heritage sites rebuilt in VR, with spatial audio and narration in several languages.</span>
+        </summary>
+        <div class="body">
+          <ul><li>Held draw calls under 100 through LOD and batching for a steady 90 to 120 FPS.</li></ul>
+          <p class="stack"><b>Built with</b>Unity, Meta XR All-in-One SDK</p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-robot" data-t="ai sw xr" data-kb="Robotic Arm Programming Interface" data-kb-tags="robot gcode motion capture" data-skills="java python unity backend">
+        <summary>
+          <h3>Robot arm programming from motion capture</h3>
+          <span class="why">Turns 3D motion-capture data into G-code and M-code a robotic arm can run.</span>
+        </summary>
+        <div class="body">
+          <ul><li>Collaborative multi-user editing backend with version control and conflict resolution.</li></ul>
+          <p class="stack"><b>Built with</b>Java, Python, Unity</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LAB ================= -->
+<section class="sec lab noprint" id="lab">
+  <header><h2>Lab</h2><p>Feel what my multiplayer patent fixes.</p></header>
+  <div>
+    <canvas id="netlab"></canvas>
+    <div class="lab-ctl">
+      <label>Network delay <input type="range" id="lag" min="0" max="400" step="10" value="150"> <output id="lagOut">150 ms</output></label>
+      <label><input type="checkbox" id="predict"> Client-side prediction</label>
+      <output id="netErr">0 px off</output>
+    </div>
+    <p class="note">Move your pointer in the left box to fly. The right box is what a teammate sees over a laggy network. Turn on prediction and watch the gap shrink. My UAV simulator patent combines this with delta compression for 8 pilots at once.</p>
+  </div>
+</section>
+
+<!-- ================= PATENTS & LEADERSHIP ================= -->
+<section class="sec" id="patents">
+  <header><h2>Patents and leadership</h2></header>
+  <ul class="rows">
+    <li class="lensable" id="pat-pointcloud" data-kb="Patent: Real-Time Interaction with 3D Point-Cloud Data in XR" data-kb-tags="patent invent highlight" data-skills="python distributed cpp">
+      <span class="k">Indian Patent App. 202521085951 A</span>
+      <div>
+        <h3>Real-time interaction with 3D point-cloud data in XR</h3>
+        <p>PDEU, published in Journal 16/2026. Co-invented a three-stage clean, align and compress pipeline for massive 3D datasets that filters noise and redundant records to cut payload size while preserving accuracy.</p>
+        <ul>
+          <li>Meets real-time deadlines with multithreaded parallel processing and a distributed compute architecture over millions of records.</li>
+          <li>Skybox-based LOD and GPU instancing render millions of points without visual gaps at interactive frame rates on standalone headsets.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="lensable" id="pat-uav" data-kb="Patent: Multiplayer XR UAV Training Simulator" data-kb-tags="patent invent multiplayer" data-skills="distributed unity java">
+      <span class="k">Indian Patent 202421090807 A</span>
+      <div>
+        <h3>Multiplayer XR UAV training simulator</h3>
+        <p>The first XR patent from PDEU. A physics-accurate, distributed real-time flight simulation for 8 concurrent users with hand tracking and haptic cockpit controls. Predictive state sync, delta compression and client-side prediction cut latency 30%.</p>
+      </div>
+    </li>
+    <li class="lensable" id="lead" data-kb="Leadership: product owner and technical lead for Loader XR" data-kb-tags="lead leadership team manage product owner" data-skills="unity backend">
+      <span class="k">Leadership</span>
+      <div>
+        <h3>Product owner and technical lead, Loader XR</h3>
+        <ul>
+          <li>Direct a three-developer team (Unity, web, full stack) across a phased twelve-week delivery plan run as a Kanban and Scrum hybrid.</li>
+          <li>Own acceptance QA and release sign-off, with a prototype-gate review at week five as an explicit go or scrap decision before further investment.</li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec" id="skills">
+  <header><h2>Skills</h2><p>Pick one to light up every place I've used it.</p></header>
+  <div>
+    <div class="lensbar noprint" role="group" aria-label="Highlight my work by skill">
+      <button class="skill" aria-pressed="false" data-s="python">Python</button>
+      <button class="skill" aria-pressed="false" data-s="java">Java</button>
+      <button class="skill" aria-pressed="false" data-s="csharp">C#</button>
+      <button class="skill" aria-pressed="false" data-s="cpp">C++</button>
+      <button class="skill" aria-pressed="false" data-s="llm">LLMs, RAG & agents</button>
+      <button class="skill" aria-pressed="false" data-s="ml">ML & on-device inference</button>
+      <button class="skill" aria-pressed="false" data-s="cv">Computer vision</button>
+      <button class="skill" aria-pressed="false" data-s="aws">AWS</button>
+      <button class="skill" aria-pressed="false" data-s="docker">Docker</button>
+      <button class="skill" aria-pressed="false" data-s="terraform">Terraform</button>
+      <button class="skill" aria-pressed="false" data-s="cicd">CI/CD</button>
+      <button class="skill" aria-pressed="false" data-s="sql">SQL & PostgreSQL</button>
+      <button class="skill" aria-pressed="false" data-s="backend">REST APIs & backend</button>
+      <button class="skill" aria-pressed="false" data-s="distributed">Real-time & distributed</button>
+      <button class="skill" aria-pressed="false" data-s="unity">Unity</button>
+      <button class="skill" aria-pressed="false" data-s="openxr">OpenXR & Meta Quest</button>
+    </div>
+    <p id="lensnote" class="noprint" aria-live="polite"></p>
+    <div class="groups">
+      <div id="sk-lang" data-kb="Skills: languages" data-kb-tags="languages"><h3>Languages</h3><p>Python, Java and C# (advanced), C++, SQL, TypeScript and JavaScript (Node.js), HTML and CSS, HLSL shader code, Bash</p></div>
+      <div id="sk-ai" data-kb="Skills: AI and GenAI" data-t="ai" data-kb-tags="llm ai ml"><h3>AI and GenAI</h3><p>LLMs and generative AI, RAG, prompt engineering, agentic patterns (ReAct, tool calling, multi-step orchestration), NL-to-SQL, LangGraph, FAISS, AutoGen (familiar); CLI coding agents and parallel agentic workflows in daily development; ComfyUI for generative images and textures</p></div>
+      <div id="sk-ml" data-kb="Skills: ML and computer vision" data-t="ai xr" data-kb-tags="ml cv"><h3>ML and computer vision</h3><p>PyTorch, TensorFlow, TensorFlow Lite, OpenCV; object detection, transfer learning, quantisation, on-device inference, depth sensing, evaluation harnesses</p></div>
+      <div id="sk-backend" data-kb="Skills: backend, APIs and data" data-t="ai sw" data-kb-tags="backend api database"><h3>Backend and data</h3><p>REST API design, HTTP auth (Basic, API key, OAuth 2.0), pagination, rate limiting, retries and idempotency, WebSockets; Spring Boot, FastAPI, Node.js, microservices; PostgreSQL, SQLite, Firebase, FAISS; schema design, indexing, transactions, audit logging, ETL pipelines</p></div>
+      <div id="sk-cloud" data-kb="Skills: cloud and DevOps" data-kb-tags="aws cloud devops kubernetes"><h3>Cloud and DevOps</h3><p>AWS (EC2, S3, Lambda, ECR, RDS, IAM), Docker, Terraform, Jenkins, GitHub Actions, Git, CI/CD. CloudFormation familiar. Learning Kubernetes/ECS, Apache Kafka and Spark.</p></div>
+      <div id="sk-xr" data-kb="Skills: engines, XR and graphics" data-t="xr" data-kb-tags="unity xr vr graphics"><h3>Engines, XR and graphics</h3><p>Unity (URP, DOTS/ECS, Job System, Addressables), OpenXR, Meta XR Interaction SDK, Meta Quest 2/3, passthrough, spatial anchors, ARCore, Android XR, Photon PUN2, C++ to C# native interop, runtime GLB and ZIP asset loading, custom plugins and packages; ScriptableObject architecture, event-driven systems, state machines, service locator and dependency injection; GPU instancing, skybox and point-cloud rendering, LOD, object pooling, draw-call reduction, frame-time profiling, Vulkan and OpenGL fundamentals, Blender</p></div>
+      <div id="sk-cs" data-kb="Skills: architecture and practices" data-kb-tags="design patterns agile testing"><h3>Architecture and practices</h3><p>OOP, SOLID, design patterns, system design, multithreading and concurrency, data structures and algorithms; Agile, Jira, TDD, unit testing (JUnit, pytest), peer review, secure coding, technical documentation</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION & HONOURS ================= -->
+<section class="sec" id="education">
+  <header><h2>Education and honours</h2></header>
+  <ul class="rows">
+    <li id="edu" data-kb="Education: B.Tech Computer Science, PDEU" data-kb-tags="education degree university college cgpa gpa">
+      <span class="k">2022 – 2026</span>
+      <div>
+        <h3>B.Tech, Computer Science, Pandit Deendayal Energy University (PDEU)</h3>
+        <p>CGPA 8.889 out of 10. Coursework: data structures and algorithms, DBMS, operating systems, computer networks, software engineering, OOP, machine learning, distributed systems. Before that, GHSEB 12th Science, 84.5% (2020 – 2022).</p>
+      </div>
+    </li>
+    <li id="hon-xr" class="lensable" data-kb="Honour: Winner, XR Hackathon India" data-kb-tags="award win hackathon highlight"><span class="k">Winner</span><div><h3>XR Hackathon India, Phase 2</h3><p>Top 10 of more than 2,000 teams, with the AI plant identification system.</p></div></li>
+    <li id="hon-sih" data-kb="Honour: Finalist, Smart India Hackathon 2024" data-kb-tags="award hackathon"><span class="k">Finalist</span><div><h3>Smart India Hackathon 2024</h3><p>With the hardware inventory system for Madhya Pradesh Police.</p></div></li>
+    <li id="cert" data-kb="Certifications: Unity and AWS" data-kb-tags="certification certified"><span class="k">Certified</span><div><h3>Unity Certified Associate: Game Developer</h3><p>Scored 604 of 700, top 5% worldwide. AWS Certified Cloud Practitioner in progress.</p></div></li>
+  </ul>
+</section>
+
+<!-- ================= GITHUB ================= -->
+<section class="sec noprint" id="github">
+  <header><h2>On GitHub</h2><p>Pulled live from my public repositories.</p></header>
+  <ul class="repos" id="repos"><li><p>Loading repositories from GitHub.</p></li></ul>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact" data-kb="Contact Ved" data-kb-tags="contact email hire reach linkedin">
+  <p>Hiring for AI, backend or XR roles? Email me and I'll reply within a day. Click the address to copy it.</p>
+  <button class="mail" id="mail" data-act="email">sutharved2101@<wbr>gmail.com</button>
+  <div class="links">
+    <a href="mailto:sutharved2101@gmail.com?subject=Role%20for%20Ved">Write an email</a>
+    <button data-act="resume">Save résumé as PDF</button>
+    <a href="https://linkedin.com/in/vedsuthar21" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Ved210105" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<footer>Hand-built static site. No tracking, no framework, no server. Press P to print the résumé, / to ask a question.</footer>
+</main>
+
+<script>
+/* Page wiring: top bar, track switch, projects, skill lens, copy email, print, GitHub list. */
+(() => {
+  const EMAIL = 'sutharved2101@gmail.com', GH = 'Ved210105';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const bar = $('#bar');
+  const onScroll = () => bar.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* track switch: which résumé version to show (and print) */
+  const LEADS = {
+    all: 'Showing every detail. Pick a track to see only what matters for that role. The résumé PDF prints the track you pick.',
+    ai: 'The AI and cloud version: ML inference, pipelines, LLM agents and AWS.',
+    sw: 'The backend version: services, APIs, databases and distributed systems.',
+    xr: 'The XR and Unity version: OpenXR, Meta Quest, real-time 3D and performance.'
+  };
+  const setTrack = t => {
+    document.body.dataset.track = t;
+    $$('.track button').forEach(b => b.setAttribute('aria-pressed', b.dataset.track === t));
+    $('#trackLead').textContent = LEADS[t];
+    try { localStorage.setItem('track', t) } catch (e) {}
+  };
+  $$('.track button').forEach(b => b.addEventListener('click', () => setTrack(b.dataset.track)));
+  try { const t = localStorage.getItem('track'); if (t && LEADS[t]) setTrack(t); } catch (e) {}
+
+  /* open / close all projects */
+  const openAll = $('#openAll');
+  openAll.addEventListener('click', () => {
+    const open = !$$('.proj').every(d => d.open);
+    $$('.proj').forEach(d => d.open = open);
+    openAll.textContent = open ? 'Close all projects' : 'Open all projects';
+  });
+
+  /* actions */
+  const mail = $('#mail');
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      mail.dataset.done = ''; mail.textContent = 'Copied to clipboard';
+      setTimeout(() => { delete mail.dataset.done; mail.innerHTML = 'sutharved2101@<wbr>gmail.com'; }, 1600);
+    } catch (e) { location.href = 'mailto:' + EMAIL; }
+  };
+  const resume = () => print();
+  const ACTS = { email: copyEmail, resume };
+  $$('[data-act]').forEach(b => b.addEventListener('click', () => ACTS[b.dataset.act]()));
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() === 'p' && !e.metaKey && !e.ctrlKey && !e.altKey && !/input|textarea/i.test(document.activeElement.tagName)) resume();
+  });
+
+  /* skill lens: light up every place a skill was used */
+  const note = $('#lensnote');
+  $$('.skill').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    $$('.skill').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    $$('.lensable').forEach(el => el.classList.remove('hit'));
+    document.body.classList.toggle('lens', on);
+    if (!on) { note.textContent = ''; return; }
+    b.setAttribute('aria-pressed', 'true');
+    const hits = $$('.lensable').filter(el => (el.dataset.skills || '').split(' ').includes(b.dataset.s));
+    hits.forEach(el => el.classList.add('hit'));
+    note.textContent = `${b.textContent}: used in ${hits.length} place${hits.length === 1 ? '' : 's'} on this page, now highlighted. Click it again to clear.`;
+  }));
+
+  /* GitHub: the browser calls GitHub's public API directly, cached 6 hours. No server. */
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const showRepos = list => {
+    const items = list.filter(r => !r.fork && r.name !== GH).slice(0, 12);
+    $('#repos').innerHTML = items.length
+      ? items.map(r => `<li><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name.replace(/[-_]/g, ' '))}</a><p>${esc((r.description || 'No description yet.').slice(0, 150))}</p></li>`).join('')
+      : `<li><p>GitHub didn't respond. See every repository at <a href="https://github.com/${GH}">github.com/${GH}</a>.</p></li>`;
+  };
+  (async () => {
+    const K = 'gh:' + GH;
+    try { const c = JSON.parse(localStorage.getItem(K)); if (c && Date.now() - c.t < 216e5) return showRepos(c.d); } catch (e) {}
+    try {
+      const r = await fetch(`https://api.github.com/users/${GH}/repos?per_page=100&sort=pushed`);
+      if (!r.ok) throw 0;
+      const d = (await r.json()).map(({ name, description, html_url, fork }) => ({ name, description, html_url, fork }));
+      try { localStorage.setItem(K, JSON.stringify({ t: Date.now(), d })) } catch (e) {}
+      showRepos(d);
+    } catch (e) { showRepos([]); }
+  })();
+})();
+</script>
+<script src="js/cloud.js" defer></script>
+<script src="js/ask.js" defer></script>
+<script src="js/lab.js" defer></script>
+</body>
+</html>

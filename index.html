@@ -204,8 +204,8 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
 /* ---------- print: tailored one/two-page résumé ---------- */
 .printhead{display:none}
 @media print{
-  @page{size:A4;margin:11mm 13mm}
-  body{background:#fff;font-size:9.8pt;line-height:1.36}
+  @page{size:A4;margin:10mm 13mm}
+  body{background:#fff;font-size:9.3pt;line-height:1.28}
   .bar,.hero,#ask,#lab,#github,.lensbar,#lensnote,.track,.track-lead,.openall,.contact,footer,.noprint{display:none!important}
   .printhead{display:block;margin-bottom:6pt}
   .printhead h1{font-size:20pt;font-weight:800;font-variation-settings:"wdth" 125}
@@ -222,6 +222,8 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
   .rows > li{grid-template-columns:1fr;padding:2pt 0;border:0!important;gap:0}.rows h3{font-size:10pt}.rows .k{display:none}
   .groups{grid-template-columns:1fr 1fr;gap:2pt 14pt}.groups h3{font-size:9.4pt;margin:0}.groups p{font-size:9.2pt;color:#222}
   .lensable{opacity:1!important;background:none!important}
+  .job ul,.job li,.proj .why,.proj .body ul,.rows p,.rows ul{max-width:none!important}
+  .proj .why,.proj .body ul,.rows p{font-size:9pt;margin-top:0}.groups p{font-size:8.7pt;line-height:1.25}
 }
 </style>
 </head>
@@ -675,6 +677,14 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
     $$('.proj').forEach(d => d.open = open);
     openAll.textContent = open ? 'Close all projects' : 'Open all projects';
   });
+
+  /* print the details of the first three projects in the chosen track, then put the rows back */
+  let opened = [];
+  addEventListener('beforeprint', () => {
+    opened = $$('.proj').filter(d => getComputedStyle(d).display !== 'none').slice(0, 3).filter(d => !d.open);
+    opened.forEach(d => { d.open = true; });
+  });
+  addEventListener('afterprint', () => { opened.forEach(d => { d.open = false; }); opened = []; });
 
   /* project videos: set SHARED to true once the Drive files are 'Anyone with the link: Viewer' */
   const SHARED = false;

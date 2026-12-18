@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ved Suthar, software engineer for AI, backend and XR</title>
-<meta name="description" content="Ved Suthar builds ML inference, backend services and real-time XR systems. Software Engineer at 360VRFX. Two Indian patents. XR Hackathon India winner.">
+<title>Ved Suthar, Unity VR/XR developer</title>
+<meta name="description" content="Ved Suthar builds standalone VR training and real-time XR in Unity and C# for Meta Quest. Software Engineer at 360VRFX. Two published Indian patent applications. XR Hackathon India winner.">
 <meta name="theme-color" content="#dde2e5">
-<meta property="og:title" content="Ved Suthar, software engineer for AI, backend and XR">
-<meta property="og:description" content="Run a point cloud through my patented pipeline, ask my portfolio a question, and feel client-side prediction.">
+<meta property="og:title" content="Ved Suthar, Unity VR/XR developer">
+<meta property="og:description" content="Run a point cloud through my patent-application pipeline, ask my portfolio a question, and feel client-side prediction.">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/163636384?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f1a24'/><circle cx='9' cy='11' r='2.4' fill='%2330d5c8'/><circle cx='16' cy='19' r='2.4' fill='%23a4fc3c'/><circle cx='23' cy='11' r='2.4' fill='%23fb8022'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -146,6 +146,9 @@ body[data-track="xr"] [data-t]:not([data-t~="xr"]){display:none}
 .openall{border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin-bottom:12px;font-size:15px}
 @media(max-width:700px){.proj summary{grid-template-columns:1fr}.proj .tagline{grid-row:auto;grid-column:1;justify-self:start}.proj .body{grid-template-columns:1fr}}
 
+.vid{grid-column:1/-1}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:var(--ink)}
+
 /* ---------- lab ---------- */
 #netlab{display:block;width:100%;height:360px;border-radius:12px}
 .lab-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:14px;font-size:15px}
@@ -222,7 +225,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
 }
 </style>
 </head>
-<body data-track="all">
+<body data-track="xr">
 
 <header class="bar" id="bar">
   <a class="mark" href="#top">Ved Suthar</a>
@@ -244,7 +247,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
 
   <div class="hero-copy" id="about" data-kb="About Ved" data-kb-tags="highlight summary who">
     <h1>Ved Suthar</h1>
-    <p>Software engineer across AI, backend and XR. At 360VRFX I ship ML inference for clash detection and dimensional verification that runs in under 100&nbsp;ms. I'm the co-inventor on two Indian patent filings in real-time XR, and I won XR Hackathon India. Based in Gandhinagar, India.</p>
+    <p>Unity VR/XR developer. I build standalone VR training and real-time XR for Meta Quest in Unity and C#. I'm the co-inventor on two published Indian patent applications in XR, and I won XR Hackathon India. Based in Gandhinagar, India, and open to relocating.</p>
     <div class="links">
       <a href="mailto:sutharved2101@gmail.com">sutharved2101@gmail.com</a>
       <a href="https://linkedin.com/in/vedsuthar21" target="_blank" rel="noopener">LinkedIn</a>
@@ -253,7 +256,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
   </div>
 
   <div class="pipe">
-    <h2>Run the pipeline from my patent</h2>
+    <h2>Run the pipeline from my patent application</h2>
     <p class="sub">This is a live 3D scan. Step it through the clean, align and compress stages I co-invented for real-time point clouds.</p>
     <div id="pipeline" role="group" aria-label="Point-cloud pipeline stage">
       <button data-stage="raw" aria-pressed="true">Raw</button>
@@ -267,7 +270,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
 
 <div class="printhead">
   <h1>Ved Suthar</h1>
-  <p>Software Engineer · Gandhinagar, India · sutharved2101@gmail.com · linkedin.com/in/vedsuthar21 · github.com/Ved210105</p>
+  <p>Unity VR/XR Developer · Gandhinagar, India · sutharved2101@gmail.com · linkedin.com/in/vedsuthar21 · github.com/Ved210105</p>
 </div>
 
 <main>
@@ -278,16 +281,16 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
   <div>
     <form id="askForm" role="search">
       <label for="askInput" style="position:absolute;left:-9999px">Ask a question about Ved</label>
-      <input id="askInput" autocomplete="off" placeholder="Does he know AWS?">
+      <input id="askInput" autocomplete="off" placeholder="What has he built for Meta Quest?">
       <button type="submit">Ask</button>
     </form>
     <div id="askChips">
       <button type="button" data-q="Why hire Ved?">Why hire Ved?</button>
-      <button type="button" data-q="What has he shipped in production?">Shipped in production</button>
-      <button type="button" data-q="Does he know AWS and Docker?">AWS and Docker</button>
+      <button type="button" data-q="What VR training has he built?">VR training</button>
+      <button type="button" data-q="What Quest frame rate and performance work has he done?">Quest performance</button>
+      <button type="button" data-q="What Unity architecture and design patterns does he use?">Unity architecture</button>
       <button type="button" data-q="Tell me about the patents">Patents</button>
       <button type="button" data-q="Has he led a team?">Leadership</button>
-      <button type="button" data-q="What Unity and XR experience does he have?">Unity and XR</button>
       <button type="button" data-q="How do I contact him?">Contact</button>
     </div>
     <div class="ask-out">
@@ -303,18 +306,19 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
   <header><h2>Work</h2><p>Software Engineer at three companies since 2024.</p></header>
   <div>
     <div class="track noprint" role="group" aria-label="Show the version of my experience for">
-      <button data-track="all" aria-pressed="true">Everything</button>
+      <button data-track="xr" aria-pressed="true">XR & Unity</button>
       <button data-track="ai" aria-pressed="false">AI & cloud</button>
       <button data-track="sw" aria-pressed="false">Backend</button>
-      <button data-track="xr" aria-pressed="false">XR & Unity</button>
+      <button data-track="all" aria-pressed="false">Everything</button>
     </div>
-    <p class="track-lead noprint" id="trackLead">Showing every detail. Pick a track to see only what matters for that role. The résumé PDF prints the track you pick.</p>
+    <p class="track-lead noprint" id="trackLead">The XR and Unity version: OpenXR, Meta Quest, real-time 3D and performance. Pick another track to see that side of my work. The résumé PDF prints the track you pick.</p>
 
-    <article class="job lensable" id="job-360vrfx" data-kb="360VRFX · Software Engineer (Jan 2026 – Present)" data-kb-tags="current production ml inference aws highlight" data-skills="python ml cv aws docker cicd cpp java csharp openxr backend">
+    <article class="job lensable" id="job-360vrfx" data-kb="360VRFX · Software Engineer (Jan 2026 – Present)" data-kb-tags="current production ml inference aws highlight lead team" data-skills="python ml cv aws docker cicd cpp java csharp unity openxr backend">
       <div class="when"><b>Jan 2026 – now</b>Mumbai</div>
       <div>
         <h3>Software Engineer <span>at 360VRFX</span></h3>
         <ul>
+          <li data-t="xr">Lead a team of three developers (Unity, web and full stack) on a reusable Unity mixed-reality framework for Meta Quest, and own release sign-off.</li>
           <li data-t="ai sw">Designed, built and maintain modular, scalable Python components for automated ML-inference workflows: clash detection and dimensional verification running at <strong>under 100 ms in production</strong>.</li>
           <li data-t="sw">Engineered data-processing pipelines (Python, OpenCV, NumPy) that ingest, clean and transform high-volume geometry and sensor data for automated clash detection and dimensional verification.</li>
           <li data-t="ai xr">Engineered computer-vision pipelines (Python, OpenCV) for real-time depth sensing, object detection and spatial scene understanding in production mixed reality.</li>
@@ -328,7 +332,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
       </div>
     </article>
 
-    <article class="job lensable" id="job-fusionvr" data-kb="Fusion VR · Software Engineer (May 2025 – Jan 2026)" data-kb-tags="distributed multiplayer unity quest latency" data-skills="python java csharp unity distributed sql cicd docker backend">
+    <article class="job lensable" id="job-fusionvr" data-kb="Fusion VR · Software Engineer (May 2025 – Jan 2026)" data-kb-tags="distributed multiplayer unity quest latency training performance" data-skills="python java csharp unity distributed sql cicd docker backend">
       <div class="when"><b>May 2025 – Jan 2026</b>Chennai</div>
       <div>
         <h3>Software Engineer <span>at Fusion VR</span></h3>
@@ -364,6 +368,124 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
     <button class="openall noprint" id="openAll">Open all projects</button>
     <div class="projects">
 
+      <details class="proj lensable" id="p-uav" data-t="xr" data-kb="XR UAV Training Simulator for Meta Quest 3" data-kb-tags="drone simulator vr training quest performance highlight patent" data-skills="unity csharp openxr distributed">
+        <summary>
+          <h3>Drone-pilot training on Quest 3</h3>
+          <span class="tagline">72 FPS on Quest 3</span>
+          <span class="why">A standalone VR trainer: fly a scored 10-gate course, then review the run in a debrief.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>Scored course with gate timing, collision tracking and an end-of-run debrief.</li>
+            <li>Raised the measured Quest 3 frame rate from 38 to 72 FPS by finding a script that forced the Ultra quality preset on Android. App GPU time is now 11 to 12 ms at 452 to 690 draw calls, measured with USB connected.</li>
+            <li>LAN co-op with Netcode for GameObjects: an instructor joins the trainee's session, watches live stats and can restart or abort the run.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Unity 6, URP, C#, Netcode for GameObjects, Meta XR SDK, with a third-party drone-flight package</p>
+          <p class="vid noprint" data-video="p-uav" hidden></p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-hmi" data-t="xr" data-kb="Robotic HMI: mixed-reality robot-arm training" data-kb-tags="robot arm mixed reality vr training conveyor" data-skills="unity csharp openxr">
+        <summary>
+          <h3>Robot-arm training in mixed reality</h3>
+          <span class="tagline">Guided training</span>
+          <span class="why">Learn to run an industrial robot arm: a tutorial, a timed task, then your results.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>Guided flow from introduction and tutorial to a timed pick-and-place task, with pass or fail feedback and a results screen.</li>
+            <li>Grabbable workpieces and a moving conveyor with a highlighted drop zone.</li>
+            <li>30 draw calls and a 3.3 ms frame, measured in the Unity Editor. Headset profiling is next.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Unity 6, URP, C#, Meta XR SDK</p>
+          <p class="vid noprint" data-video="p-hmi" hidden></p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-cloud" data-t="xr" data-kb="Point-cloud XR viewer" data-kb-tags="point cloud lidar rendering shader performance lod" data-skills="unity csharp openxr">
+        <summary>
+          <h3>Streaming a LiDAR scan of Delft</h3>
+          <span class="tagline">1.65M points per frame</span>
+          <span class="why">Fly through a 2.9-million-point aerial scan that loads detail only where you look.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>Octree streaming with background loading, a fixed-size GPU buffer and screen-space-error level of detail.</li>
+            <li>Averages 1.65 million points per frame at 188 FPS in the desktop editor. A Quest 3 build is installed and headset profiling is next.</li>
+            <li>Colour by RGB, intensity, classification or elevation, with optional eye-dome lighting.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Unity 6, URP, HLSL, Burst, OpenXR. Extends the open-source BA_PointCloud (TU Wien). Data: AHN4, Netherlands</p>
+          <p class="vid noprint" data-video="p-cloud" hidden></p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-surgical" data-t="xr" data-kb="Surgical Training XR: LISS plating" data-kb-tags="medical surgery vr training simulation" data-skills="unity csharp openxr">
+        <summary>
+          <h3>Surgical training: LISS plating</h3>
+          <span class="why">A multi-step bone-fixation procedure turned into a clear three-stage VR exercise.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>Built the interaction and snap-align system for placing instruments and implants.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Unity, C#, Meta Quest</p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-tourism" data-t="xr" data-kb="VR Tourism India: cultural heritage immersion" data-kb-tags="vr heritage" data-skills="unity">
+        <summary>
+          <h3>VR Tourism India</h3>
+          <span class="why">Five heritage sites rebuilt in VR, with spatial audio and narration in several languages.</span>
+        </summary>
+        <div class="body">
+          <ul><li>Held draw calls under 100 through LOD and batching for a steady 90 to 120 FPS.</li></ul>
+          <p class="stack"><b>Built with</b>Unity, Meta XR All-in-One SDK</p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-inventory" data-t="sw xr" data-kb="Hardware Inventory Management System (SIH 2024 finalist)" data-kb-tags="hackathon finalist backend api" data-skills="java backend sql unity">
+        <summary>
+          <h3>Hardware tracking for Madhya Pradesh Police</h3>
+          <span class="tagline">Smart India Hackathon finalist</span>
+          <span class="why">Live status of 50+ devices with role-based access and a full audit trail.</span>
+        </summary>
+        <div class="body">
+          <ul><li>Backend platform with a RESTful API, role-based access control, audit logging and WebSocket event streaming.</li><li>Unity AR scanner for Android that recognises 21 equipment images with Vuforia and counts them by category.</li></ul>
+          <p class="stack"><b>Built with</b>Java, Node.js, PostgreSQL, WebSocket, Unity, Vuforia<br><a href="https://github.com/Ved210105/AR-Hardware-Inventory-Scanner" target="_blank" rel="noopener">See the AR scanner code</a></p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-plant" data-t="ai xr" data-kb="AI Plant Identification System (XR Hackathon India winner)" data-kb-tags="hackathon winner tflite ml" data-skills="python ml unity">
+        <summary>
+          <h3>Plant identification on a phone</h3>
+          <span class="tagline win">Won XR Hackathon India</span>
+          <span class="why">Point the camera at a plant: it's identified on the phone, then an AI module adds a diagnosis. Top 10 of more than 2,000 teams.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>End-to-end on-device ML pipeline: MobileNetV2 transfer learning on TensorFlow Lite at 95% classification accuracy.</li>
+            <li>AR overlay, a generative-AI diagnosis module, and GPS-based geospatial mapping through Firebase and REST.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Python, TensorFlow Lite, Unity, ARCore, Firebase</p>
+        </div>
+      </details>
+
+      <details class="proj lensable" id="p-meshlink" data-t="sw xr" data-kb="MeshLink: encrypted cross-device mesh" data-kb-tags="rust kotlin network encrypted android" data-skills="distributed backend cicd">
+        <summary>
+          <h3>MeshLink, an encrypted device mesh</h3>
+          <span class="tagline">Open source</span>
+          <span class="why">Clipboard, files, calls and hotspot shared between your own devices, with no server.</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>One Rust core runs in the desktop agent and inside the Kotlin Android app through UniFFI, with Noise handshakes and AES-256-GCM.</li>
+            <li>Cut idle desktop memory from 17 MB to 9.4 MB at 0.23% CPU; the Android APK is 4.7 MB.</li>
+            <li>112 automated tests and CI on Ubuntu, macOS and Android. Built with parallel CLI coding agents.</li>
+          </ul>
+          <p class="stack"><b>Built with</b>Rust, Kotlin, Jetpack Compose, GitHub Actions<br><a href="https://github.com/Ved210105/MeshLink" target="_blank" rel="noopener">Read the code</a></p>
+        </div>
+      </details>
+
       <details class="proj lensable" id="p-agent" data-t="ai sw" data-kb="Agentic Analytics & Reporting Assistant" data-kb-tags="llm rag langgraph agent" data-skills="python llm aws docker terraform sql cicd backend">
         <summary>
           <h3>Agentic analytics and reporting assistant</h3>
@@ -396,107 +518,13 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
         </div>
       </details>
 
-      <details class="proj lensable" id="p-loader" data-t="xr" data-kb="Loader XR mixed-reality scene-loading engine" data-kb-tags="founder product owner unity openxr quest" data-skills="unity csharp openxr">
-        <summary>
-          <h3>Loader XR, a mixed-reality scene engine</h3>
-          <span class="tagline">Founder & product owner</span>
-          <span class="why">Stream 3D models, images, 360° skyboxes and video into live passthrough on Meta Quest, and save whole scenes to reload anywhere.</span>
-        </summary>
-        <div class="body">
-          <ul>
-            <li>Custom MR runtime that builds and textures parametric rooms (L, T, U, plus and circular) with real-world wall cut-outs and per-face materials.</li>
-            <li>Designed a portable .xrscene format that reloads whole scenes with pixel-perfect material and texture fidelity across devices.</li>
-            <li>A ThumbnailPrefab system and a ZIP-based runtime asset loader form the reusable core.</li>
-          </ul>
-          <p class="stack"><b>Built with</b>Unity, URP, OpenXR, Meta Quest</p>
-        </div>
-      </details>
-
-      <details class="proj lensable" id="p-webeditor" data-t="xr sw" data-kb="Loader XR Web Editor: browser-to-headset scene sync" data-kb-tags="websocket udp node lead" data-skills="unity backend distributed">
-        <summary>
-          <h3>Edit in a browser, see it in the headset</h3>
-          <span class="tagline">Led 3 developers</span>
-          <span class="why">The Loader XR web editor syncs lighting, textures and scene state to Quest headsets over Wi-Fi under strict latency targets.</span>
-        </summary>
-        <div class="body">
-          <ul>
-            <li>Five-layer architecture: web 3D editor, event serialiser, real-time server, hybrid network layer, device runtime client.</li>
-            <li>Specified the dual UDP/WebSocket transport and the phased delivery plan, and led three junior developers through it as product owner and QA.</li>
-          </ul>
-          <p class="stack"><b>Built with</b>WebGL, WebSocket, UDP, Node.js, Unity</p>
-        </div>
-      </details>
-
-      <details class="proj lensable" id="p-spawnlamp" data-t="xr" data-kb="Spawn Lamp MR city-planning placement tool" data-kb-tags="passthrough anchors quest" data-skills="unity csharp openxr">
-        <summary>
-          <h3>Spawn Lamp, city planning in your room</h3>
-          <span class="why">Drop any 3D model onto real surfaces in passthrough and the layout stays put across sessions.</span>
-        </summary>
-        <div class="body">
-          <ul>
-            <li>Model-agnostic runtime GLB loading with surface-agnostic raycast placement and bounds-clamped spawning.</li>
-            <li>GPU instancing with object pooling holds the frame budget on standalone Quest hardware.</li>
-            <li>Spatial-anchor-relative save and load so placed layouts persist against the physical room.</li>
-          </ul>
-          <p class="stack"><b>Built with</b>Unity, Meta XR Interaction SDK, Quest passthrough</p>
-        </div>
-      </details>
-
-      <details class="proj lensable" id="p-plant" data-t="ai xr" data-kb="AI Plant Identification System (XR Hackathon India winner)" data-kb-tags="hackathon winner tflite ml" data-skills="python ml unity">
-        <summary>
-          <h3>Plant identification on a phone</h3>
-          <span class="tagline win">Won XR Hackathon India</span>
-          <span class="why">Point the camera at a plant: it's identified on the phone, then an AI module adds a diagnosis. Top 10 of more than 2,000 teams.</span>
-        </summary>
-        <div class="body">
-          <ul>
-            <li>End-to-end on-device ML pipeline: MobileNetV2 transfer learning on TensorFlow Lite at 95% classification accuracy.</li>
-            <li>AR overlay, a generative-AI diagnosis module, and a Firebase and REST geospatial data pipeline.</li>
-          </ul>
-          <p class="stack"><b>Built with</b>Python, TensorFlow Lite, Unity, ARCore, Firebase</p>
-        </div>
-      </details>
-
-      <details class="proj lensable" id="p-inventory" data-t="sw" data-kb="Hardware Inventory Management System (SIH 2024 finalist)" data-kb-tags="hackathon finalist backend api" data-skills="java backend sql">
-        <summary>
-          <h3>Hardware tracking for Madhya Pradesh Police</h3>
-          <span class="tagline">Smart India Hackathon finalist</span>
-          <span class="why">Live status of 50+ devices with role-based access and a full audit trail.</span>
-        </summary>
-        <div class="body">
-          <ul><li>Backend platform with a RESTful API, role-based access control, audit logging and WebSocket event streaming.</li></ul>
-          <p class="stack"><b>Built with</b>Java, Node.js, PostgreSQL, WebSocket<br><a href="https://github.com/Ved210105/Hardware-Inventory-Management-System" target="_blank" rel="noopener">Read the code</a></p>
-        </div>
-      </details>
-
-      <details class="proj lensable" id="p-tourism" data-t="xr" data-kb="VR Tourism India: cultural heritage immersion" data-kb-tags="vr heritage" data-skills="unity">
-        <summary>
-          <h3>VR Tourism India</h3>
-          <span class="why">Five heritage sites rebuilt in VR, with spatial audio and narration in several languages.</span>
-        </summary>
-        <div class="body">
-          <ul><li>Held draw calls under 100 through LOD and batching for a steady 90 to 120 FPS.</li></ul>
-          <p class="stack"><b>Built with</b>Unity, Meta XR All-in-One SDK</p>
-        </div>
-      </details>
-
-      <details class="proj lensable" id="p-robot" data-t="ai sw xr" data-kb="Robotic Arm Programming Interface" data-kb-tags="robot gcode motion capture" data-skills="java python unity backend">
-        <summary>
-          <h3>Robot arm programming from motion capture</h3>
-          <span class="why">Turns 3D motion-capture data into G-code and M-code a robotic arm can run.</span>
-        </summary>
-        <div class="body">
-          <ul><li>Collaborative multi-user editing backend with version control and conflict resolution.</li></ul>
-          <p class="stack"><b>Built with</b>Java, Python, Unity</p>
-        </div>
-      </details>
     </div>
   </div>
 </section>
 
 <!-- ================= LAB ================= -->
 <section class="sec lab noprint" id="lab">
-  <header><h2>Lab</h2><p>Feel what my multiplayer patent fixes.</p></header>
+  <header><h2>Lab</h2><p>Feel what network lag does to a shared VR session.</p></header>
   <div>
     <canvas id="netlab"></canvas>
     <div class="lab-ctl">
@@ -504,7 +532,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
       <label><input type="checkbox" id="predict"> Client-side prediction</label>
       <output id="netErr">0 px off</output>
     </div>
-    <p class="note">Move your pointer in the left box to fly. The right box is what a teammate sees over a laggy network. Turn on prediction and watch the gap shrink. My UAV simulator patent combines this with delta compression for 8 pilots at once.</p>
+    <p class="note">Move your pointer in the left box to fly. The right box is what a teammate sees over a laggy network. Turn on prediction and watch the gap shrink. It's the same problem I work on in multi-user VR training.</p>
   </div>
 </section>
 
@@ -512,32 +540,29 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
 <section class="sec" id="patents">
   <header><h2>Patents and leadership</h2></header>
   <ul class="rows">
-    <li class="lensable" id="pat-pointcloud" data-kb="Patent: Real-Time Interaction with 3D Point-Cloud Data in XR" data-kb-tags="patent invent highlight" data-skills="python distributed cpp">
+    <li class="lensable" id="pat-pointcloud" data-kb="Patent application: Real-Time Interaction with 3D Point-Cloud Data in XR" data-kb-tags="patent invent highlight" data-skills="python distributed cpp">
       <span class="k">Indian Patent App. 202521085951 A</span>
       <div>
         <h3>Real-time interaction with 3D point-cloud data in XR</h3>
-        <p>PDEU, published in Journal 16/2026. Co-invented a three-stage clean, align and compress pipeline for massive 3D datasets that filters noise and redundant records to cut payload size while preserving accuracy.</p>
+        <p>PDEU, published in Journal 16/2026. Co-invented a three-stage clean, align and compress pipeline for massive 3D datasets that filters noise and redundant records to cut payload size.</p>
         <ul>
-          <li>Meets real-time deadlines with multithreaded parallel processing and a distributed compute architecture over millions of records.</li>
-          <li>Skybox-based LOD and GPU instancing render millions of points without visual gaps at interactive frame rates on standalone headsets.</li>
+          <li>Uses parallel processing to prepare millions of points for real-time use.</li>
+          <li>Renders with skybox-based LOD and GPU instancing.</li>
         </ul>
       </div>
     </li>
-    <li class="lensable" id="pat-uav" data-kb="Patent: Multiplayer XR UAV Training Simulator" data-kb-tags="patent invent multiplayer" data-skills="distributed unity java">
-      <span class="k">Indian Patent 202421090807 A</span>
+    <li class="lensable" id="pat-uav" data-kb="Patent application: UAV training in virtual reality" data-kb-tags="patent invent multiplayer" data-skills="distributed unity java">
+      <span class="k">Indian Patent App. 202421090807 A</span>
       <div>
-        <h3>Multiplayer XR UAV training simulator</h3>
-        <p>The first XR patent from PDEU. A physics-accurate, distributed real-time flight simulation for 8 concurrent users with hand tracking and haptic cockpit controls. Predictive state sync, delta compression and client-side prediction cut latency 30%.</p>
+        <h3>Multiplayer detachable FPV controllers for UAV simulation and training in VR</h3>
+        <p>PDEU, published 23 May 2025 in Journal 21/2025. Co-invented a VR drone-pilot training system that combines detachable FPV controller hardware, motion tracking, wireless telemetry and a multiplayer flight simulation.</p>
       </div>
     </li>
-    <li class="lensable" id="lead" data-kb="Leadership: product owner and technical lead for Loader XR" data-kb-tags="lead leadership team manage product owner" data-skills="unity backend">
+    <li class="lensable" id="lead" data-kb="Leadership: technical lead at 360VRFX" data-kb-tags="lead leadership team manage" data-skills="unity backend">
       <span class="k">Leadership</span>
       <div>
-        <h3>Product owner and technical lead, Loader XR</h3>
-        <ul>
-          <li>Direct a three-developer team (Unity, web, full stack) across a phased twelve-week delivery plan run as a Kanban and Scrum hybrid.</li>
-          <li>Own acceptance QA and release sign-off, with a prototype-gate review at week five as an explicit go or scrap decision before further investment.</li>
-        </ul>
+        <h3>Technical lead at 360VRFX</h3>
+        <p>Lead a team of three developers (Unity, web and full stack) on a reusable mixed-reality framework, with ownership of acceptance testing and release sign-off.</p>
       </div>
     </li>
   </ul>
@@ -548,9 +573,11 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
   <header><h2>Skills</h2><p>Pick one to light up every place I've used it.</p></header>
   <div>
     <div class="lensbar noprint" role="group" aria-label="Highlight my work by skill">
+      <button class="skill" aria-pressed="false" data-s="unity">Unity</button>
+      <button class="skill" aria-pressed="false" data-s="csharp">C#</button>
+      <button class="skill" aria-pressed="false" data-s="openxr">OpenXR & Meta Quest</button>
       <button class="skill" aria-pressed="false" data-s="python">Python</button>
       <button class="skill" aria-pressed="false" data-s="java">Java</button>
-      <button class="skill" aria-pressed="false" data-s="csharp">C#</button>
       <button class="skill" aria-pressed="false" data-s="cpp">C++</button>
       <button class="skill" aria-pressed="false" data-s="llm">LLMs, RAG & agents</button>
       <button class="skill" aria-pressed="false" data-s="ml">ML & on-device inference</button>
@@ -562,17 +589,15 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
       <button class="skill" aria-pressed="false" data-s="sql">SQL & PostgreSQL</button>
       <button class="skill" aria-pressed="false" data-s="backend">REST APIs & backend</button>
       <button class="skill" aria-pressed="false" data-s="distributed">Real-time & distributed</button>
-      <button class="skill" aria-pressed="false" data-s="unity">Unity</button>
-      <button class="skill" aria-pressed="false" data-s="openxr">OpenXR & Meta Quest</button>
     </div>
     <p id="lensnote" class="noprint" aria-live="polite"></p>
     <div class="groups">
-      <div id="sk-lang" data-kb="Skills: languages" data-kb-tags="languages"><h3>Languages</h3><p>Python, Java and C# (advanced), C++, SQL, TypeScript and JavaScript (Node.js), HTML and CSS, HLSL shader code, Bash</p></div>
+      <div id="sk-xr" data-kb="Skills: engines, XR and graphics" data-t="xr" data-kb-tags="unity xr vr graphics"><h3>Engines, XR and graphics</h3><p>Unity (URP, DOTS/ECS, Job System, Addressables), OpenXR, Meta XR Interaction SDK, Meta Quest 2/3, passthrough, spatial anchors, ARCore, Android XR, Photon PUN2, Netcode for GameObjects, C++ to C# native interop, runtime GLB and ZIP asset loading, custom plugins and packages; ScriptableObject architecture, event-driven systems, state machines, service locator and dependency injection; GPU instancing, skybox and point-cloud rendering, LOD, object pooling, draw-call reduction, frame-time profiling, Vulkan and OpenGL fundamentals, Blender</p></div>
+      <div id="sk-lang" data-kb="Skills: languages" data-kb-tags="languages"><h3>Languages</h3><p>C#, Python and Java (advanced), C++, SQL, TypeScript and JavaScript (Node.js), HTML and CSS, HLSL shader code, Bash</p></div>
       <div id="sk-ai" data-kb="Skills: AI and GenAI" data-t="ai" data-kb-tags="llm ai ml"><h3>AI and GenAI</h3><p>LLMs and generative AI, RAG, prompt engineering, agentic patterns (ReAct, tool calling, multi-step orchestration), NL-to-SQL, LangGraph, FAISS, AutoGen (familiar); CLI coding agents and parallel agentic workflows in daily development; ComfyUI for generative images and textures</p></div>
       <div id="sk-ml" data-kb="Skills: ML and computer vision" data-t="ai xr" data-kb-tags="ml cv"><h3>ML and computer vision</h3><p>PyTorch, TensorFlow, TensorFlow Lite, OpenCV; object detection, transfer learning, quantisation, on-device inference, depth sensing, evaluation harnesses</p></div>
       <div id="sk-backend" data-kb="Skills: backend, APIs and data" data-t="ai sw" data-kb-tags="backend api database"><h3>Backend and data</h3><p>REST API design, HTTP auth (Basic, API key, OAuth 2.0), pagination, rate limiting, retries and idempotency, WebSockets; Spring Boot, FastAPI, Node.js, microservices; PostgreSQL, SQLite, Firebase, FAISS; schema design, indexing, transactions, audit logging, ETL pipelines</p></div>
       <div id="sk-cloud" data-kb="Skills: cloud and DevOps" data-kb-tags="aws cloud devops kubernetes"><h3>Cloud and DevOps</h3><p>AWS (EC2, S3, Lambda, ECR, RDS, IAM), Docker, Terraform, Jenkins, GitHub Actions, Git, CI/CD. CloudFormation familiar. Learning Kubernetes/ECS, Apache Kafka and Spark.</p></div>
-      <div id="sk-xr" data-kb="Skills: engines, XR and graphics" data-t="xr" data-kb-tags="unity xr vr graphics"><h3>Engines, XR and graphics</h3><p>Unity (URP, DOTS/ECS, Job System, Addressables), OpenXR, Meta XR Interaction SDK, Meta Quest 2/3, passthrough, spatial anchors, ARCore, Android XR, Photon PUN2, C++ to C# native interop, runtime GLB and ZIP asset loading, custom plugins and packages; ScriptableObject architecture, event-driven systems, state machines, service locator and dependency injection; GPU instancing, skybox and point-cloud rendering, LOD, object pooling, draw-call reduction, frame-time profiling, Vulkan and OpenGL fundamentals, Blender</p></div>
       <div id="sk-cs" data-kb="Skills: architecture and practices" data-kb-tags="design patterns agile testing"><h3>Architecture and practices</h3><p>OOP, SOLID, design patterns, system design, multithreading and concurrency, data structures and algorithms; Agile, Jira, TDD, unit testing (JUnit, pytest), peer review, secure coding, technical documentation</p></div>
     </div>
   </div>
@@ -591,7 +616,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
     </li>
     <li id="hon-xr" class="lensable" data-kb="Honour: Winner, XR Hackathon India" data-kb-tags="award win hackathon highlight"><span class="k">Winner</span><div><h3>XR Hackathon India, Phase 2</h3><p>Top 10 of more than 2,000 teams, with the AI plant identification system.</p></div></li>
     <li id="hon-sih" data-kb="Honour: Finalist, Smart India Hackathon 2024" data-kb-tags="award hackathon"><span class="k">Finalist</span><div><h3>Smart India Hackathon 2024</h3><p>With the hardware inventory system for Madhya Pradesh Police.</p></div></li>
-    <li id="cert" data-kb="Certifications: Unity and AWS" data-kb-tags="certification certified"><span class="k">Certified</span><div><h3>Unity Certified Associate: Game Developer</h3><p>Scored 604 of 700, top 5% worldwide. AWS Certified Cloud Practitioner in progress.</p></div></li>
+    <li id="cert" data-kb="Certifications: Unity and AWS" data-kb-tags="certification certified"><span class="k">Certified</span><div><h3>Unity Certified Associate: Game Developer</h3><p>Scored 604 of 700. AWS Certified Cloud Practitioner in progress.</p></div></li>
   </ul>
 </section>
 
@@ -603,7 +628,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
 
 <!-- ================= CONTACT ================= -->
 <section class="contact" id="contact" data-kb="Contact Ved" data-kb-tags="contact email hire reach linkedin">
-  <p>Hiring for AI, backend or XR roles? Email me and I'll reply within a day. Click the address to copy it.</p>
+  <p>Hiring for a Unity or XR role? Email me and I'll reply within a day. Click the address to copy it.</p>
   <button class="mail" id="mail" data-act="email">sutharved2101@<wbr>gmail.com</button>
   <div class="links">
     <a href="mailto:sutharved2101@gmail.com?subject=Role%20for%20Ved">Write an email</a>
@@ -632,16 +657,16 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
     all: 'Showing every detail. Pick a track to see only what matters for that role. The résumé PDF prints the track you pick.',
     ai: 'The AI and cloud version: ML inference, pipelines, LLM agents and AWS.',
     sw: 'The backend version: services, APIs, databases and distributed systems.',
-    xr: 'The XR and Unity version: OpenXR, Meta Quest, real-time 3D and performance.'
+    xr: 'The XR and Unity version: OpenXR, Meta Quest, real-time 3D and performance. Pick another track to see that side of my work. The résumé PDF prints the track you pick.'
   };
   const setTrack = t => {
     document.body.dataset.track = t;
     $$('.track button').forEach(b => b.setAttribute('aria-pressed', b.dataset.track === t));
     $('#trackLead').textContent = LEADS[t];
-    try { localStorage.setItem('track', t) } catch (e) {}
+    try { localStorage.setItem('track2', t) } catch (e) {}
   };
   $$('.track button').forEach(b => b.addEventListener('click', () => setTrack(b.dataset.track)));
-  try { const t = localStorage.getItem('track'); if (t && LEADS[t]) setTrack(t); } catch (e) {}
+  try { const t = localStorage.getItem('track2'); if (t && LEADS[t]) setTrack(t); } catch (e) {}
 
   /* open / close all projects */
   const openAll = $('#openAll');
@@ -649,6 +674,27 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
     const open = !$$('.proj').every(d => d.open);
     $$('.proj').forEach(d => d.open = open);
     openAll.textContent = open ? 'Close all projects' : 'Open all projects';
+  });
+
+  /* project videos: set SHARED to true once the Drive files are 'Anyone with the link: Viewer' */
+  const SHARED = false;
+  const VIDEOS = {
+    'p-uav': '1DtQHJYCqWKr_x_mFEsKA1juJ2eqp3-1x',
+    'p-hmi': '1FpWqc_YOY17S2auPkmyGdv5NH-wGVRcX',
+    'p-cloud': '1FKjxU5XMVgKkSAB97Xy7Jh7_BgBamRHb'
+  };
+  if (SHARED) $$('[data-video]').forEach(p => {
+    const id = VIDEOS[p.dataset.video], name = p.closest('.proj').querySelector('h3').textContent;
+    const b = document.createElement('button');
+    b.className = 'pill-btn'; b.type = 'button'; b.textContent = 'Play video';
+    b.setAttribute('aria-label', 'Play video: ' + name);
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://drive.google.com/file/d/${id}/preview`; f.title = 'Video: ' + name;
+      f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+      p.replaceChildren(f);
+    });
+    p.append(b); p.hidden = false;
   });
 
   /* actions */
@@ -684,7 +730,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
   /* GitHub: the browser calls GitHub's public API directly, cached 6 hours. No server. */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const showRepos = list => {
-    const items = list.filter(r => !r.fork && r.name !== GH && r.name.toLowerCase() !== GH.toLowerCase() + '.github.io').slice(0, 12);
+    const items = list.filter(r => !r.fork && r.name !== GH && r.name !== 'xr-portfolio' && r.name.toLowerCase() !== GH.toLowerCase() + '.github.io').slice(0, 12);
     $('#repos').innerHTML = items.length
       ? items.map(r => `<li><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name.replace(/[-_]/g, ' '))}</a><p>${esc((r.description || 'No description yet.').slice(0, 150))}</p></li>`).join('')
       : `<li><p>GitHub didn't respond. See every repository at <a href="https://github.com/${GH}">github.com/${GH}</a>.</p></li>`;

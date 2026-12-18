@@ -1,6 +1,6 @@
 # ved210105.github.io
 
-Portfolio of Ved Suthar: software engineer for AI, backend and XR.
+Portfolio of Ved Suthar: Unity VR/XR developer.
 
 Live at https://ved210105.github.io
 

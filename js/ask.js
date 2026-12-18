@@ -27,11 +27,12 @@
     ['education degree college university gpa cgpa study studied', 'pdeu b.tech cgpa'],
     ['contact email hire reach', 'email linkedin'],
     ['java', 'java spring'],
+    ['architecture pattern patterns', 'scriptableobject event-driven state machines injection'],
     ['backend', 'api rest fastapi postgresql microservice'],
     ['lead led leadership manage managed team', 'product owner lead team'],
     ['latency performance fast speed', 'ms latency fps'],
     ['sql database databases db', 'sql postgresql sqlite nl-to-sql'],
-    ['location where relocate relocation based', 'gandhinagar india mumbai relocation'],
+    ['location where relocate relocation based', 'gandhinagar india relocating'],
     ['shipped ship production prod deployed', 'production deploy release']
   ];
 
@@ -77,15 +78,17 @@
       if (!el.id) el.id = 'kb-' + (pi + 1);
       const title = el.getAttribute('data-kb') || el.id;
       const tags = (el.getAttribute('data-kb-tags') || '').toLowerCase();
-      // innerText skips content of closed <details>; fall back to textContent there.
-      const hidden = el.closest('details:not([open])') || el.querySelector('details:not([open])');
-      const raw = (!hidden && el.innerText) || el.textContent || '';
+      // Read the markup, not the layout, so closed rows and other tracks are indexed too.
+      const copy = el.cloneNode(true);
+      copy.querySelectorAll('.stack b').forEach(n => n.remove());
+      copy.querySelectorAll('h1,h2,h3,p,li,br,div,span.k,span.tagline,span.why,a,button').forEach(n => n.after('\n'));
+      const raw = copy.textContent || '';
       const p = { el, id: el.id, title, tags: tags.split(/\s+/), sents: [] };
       const extra = tok(title + ' ' + tags);
       raw.split(/\n+/).forEach(line => {
         line = line.replace(/\s+/g, ' ').trim();
         if (!line) return;
-        line.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/).forEach(s => {
+        line.split(/(?<=[.!?])(?<!App\.)\s+(?=[A-Z0-9“"(])/).forEach(s => {
           s = s.trim();
           if (s.length < 3) return;
           const own = tok(s), t = own.concat(extra), tf = new Map();
@@ -202,6 +205,7 @@
   function goTo(id) {
     const t = d.getElementById(id);
     if (!t) return;
+    if (!t.getClientRects().length) { const all = d.querySelector('.track [data-track="all"]'); if (all) all.click(); }
     for (let n = t; n; n = n.parentElement) if (n.tagName === 'DETAILS' && !n.open) n.open = true;
     t.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
     if (!t.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) t.setAttribute('tabindex', '-1');
@@ -251,7 +255,7 @@
         let hl = passages.filter(p => p.tags.includes('highlight') && p.sents.length);
         if (hl.length < 3) {
           const extra = [];
-          search('production latency shipped agent rag aws unity lead patent').forEach(r => {
+          search('unity quest fps vr training lead patent').forEach(r => {
             if (!hl.includes(r.c.p) && !extra.includes(r.c.p) && r.c.p !== cp) extra.push(r.c.p);
           });
           hl = hl.concat(extra);
